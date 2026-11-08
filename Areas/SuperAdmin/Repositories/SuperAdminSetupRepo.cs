@@ -124,6 +124,46 @@ namespace Shah_Traveling_Agency_API.Areas.SuperAdmin.Repositories
 
             return (returnValue, message, data);
         }
+
+
+
+
+
+        // Update Branches
+        public async Task<(int StatusCode, string Message)> UpdateBranch(UpdateBranchModel model, int userId)
+        {
+            var parameters = new DynamicParameters();
+
+            parameters.Add("@BranchID", model.BranchID);
+            parameters.Add("@BranchName", model.BranchName);
+            parameters.Add("@BranchAddress", model.BranchAddress);
+            parameters.Add("@IsActive", model.IsActive);
+            parameters.Add("@UserID", userId);
+
+            parameters.Add("@Message", dbType: DbType.String, size: -1, direction: ParameterDirection.Output);
+
+            parameters.Add("@ReturnValue", dbType: DbType.Int32, direction: ParameterDirection.ReturnValue);
+
+            using var connection = _dapperContext.CreateConnection();
+            await connection.ExecuteAsync(
+                "Data.Sp_Update_Branch",
+                parameters,
+                commandType: CommandType.StoredProcedure
+            );
+
+            int statusCode = parameters.Get<int>("@ReturnValue");
+            string message = parameters.Get<string>("@Message");
+
+            return (statusCode, message);
+        }
+
+
+
+
+
+
+
+
         #endregion
 
         #region Countries

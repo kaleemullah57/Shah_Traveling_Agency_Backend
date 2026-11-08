@@ -321,6 +321,74 @@ namespace Shah_Traveling_Agency_API.Areas.SuperAdmin.Controllers
             }
         }
 
+
+
+
+
+
+        // Update Branches
+        [HttpPut("UpdateBranch")]
+        public async Task<IActionResult> UpdateBranch([FromBody] UpdateBranchModel model)
+        {
+            try
+            {
+
+                var result = await _superAdminSetupRepo.UpdateBranch(model, UserId);
+
+                if (result.StatusCode == 1)
+                {
+                    return Ok(new
+                    {
+                        status = true,
+                        statusCode = 200,
+                        message = result.Message,
+                        data = (object?)null,
+                        success = true
+                    });
+                }
+
+                if (result.StatusCode == -1)
+                {
+                    return StatusCode(403, new
+                    {
+                        status = false,
+                        statusCode = 403,
+                        message = result.Message,
+                        data = (object?)null,
+                        success = false
+                    });
+                }
+
+                return BadRequest(new
+                {
+                    status = false,
+                    statusCode = 400,
+                    message = result.Message,
+                    data = (object?)null,
+                    success = false
+                });
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new
+                {
+                    status = false,
+                    statusCode = 500,
+                    message = ex.Message,
+                    data = (object?)null,
+                    success = false
+                });
+            }
+        }
+
+
+
+
+
+
+
+
+
         #endregion
 
         #region Countries

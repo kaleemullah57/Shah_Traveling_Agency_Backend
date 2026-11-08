@@ -11,6 +11,7 @@
     // Get Branches
     public class GetBranchModel
     {
+        public int BranchId { get; set; }
         public string BranchName { get; set; } = string.Empty;
 
         public string Location { get; set; } = string.Empty;
@@ -43,6 +44,18 @@
         public string? BranchName { get; set; }
         public string? Location { get; set; }
         public int? CreatedById { get; set; }
+        public bool IsActive { get; set; }
+    }
+
+
+
+
+    // Update Branches
+    public class UpdateBranchModel
+    {
+        public int BranchID { get; set; }
+        public string BranchName { get; set; }
+        public string BranchAddress { get; set; }
         public bool IsActive { get; set; }
     }
 }
