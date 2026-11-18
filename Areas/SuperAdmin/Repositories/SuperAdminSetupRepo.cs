@@ -338,6 +338,36 @@ namespace Shah_Traveling_Agency_API.Areas.SuperAdmin.Repositories
                 return (0, ex.Message, 0, Enumerable.Empty<ProvinceModel>());
             }
         }
+
+
+
+        // Update Provinces
+        public async Task<(int ReturnCode, string Message)> UpdateProvince(UpdateProvinceModel model, int createdById)
+        {
+            var parameters = new DynamicParameters();
+
+            parameters.Add("@ProvinceId", model.ProvinceId);
+            parameters.Add("@provincename", model.ProvinceName);
+            parameters.Add("@Countryid", model.CountryId);
+            parameters.Add("@IsActive", model.IsActive);
+            parameters.Add("@CreatedByid", createdById);
+
+            parameters.Add("@Message", dbType: DbType.String, direction: ParameterDirection.Output, size: -1);
+
+            parameters.Add("@ReturnValue", dbType: DbType.Int32, direction: ParameterDirection.ReturnValue);
+
+            using var connection = _dapperContext.CreateConnection();
+            await connection.ExecuteAsync(
+                "[Data].[Sp_Update_Provinces]",
+                parameters,
+                commandType: CommandType.StoredProcedure
+            );
+
+            int returnCode = parameters.Get<int>("@ReturnValue");
+            string message = parameters.Get<string>("@Message");
+
+            return (returnCode, message);
+        }
         #endregion
 
         #region Cities

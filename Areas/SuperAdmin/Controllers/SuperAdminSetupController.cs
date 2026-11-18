@@ -692,6 +692,81 @@ namespace Shah_Traveling_Agency_API.Areas.SuperAdmin.Controllers
                     });
             }
         }
+
+
+
+
+        // Update Provinces
+        [HttpPut("UpdateProvince")]
+        public async Task<IActionResult> UpdateProvince([FromBody] UpdateProvinceModel model)
+        {
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(new
+                {
+                    status = "Failed",
+                    statusCode = 400,
+                    message = "Invalid request data",
+                    data = (object)null,
+                    success = false
+                });
+            }
+
+            var result = await _superAdminSetupRepo.UpdateProvince(model, UserId);
+
+            switch (result.ReturnCode)
+            {
+                case 3:
+                    return Ok(new
+                    {
+                        status = "Success",
+                        statusCode = 200,
+                        message = result.Message,
+                        data = (object)null,
+                        success = true
+                    });
+
+                case 1:
+                    return StatusCode(403, new
+                    {
+                        status = "Failed",
+                        statusCode = 403,
+                        message = result.Message,
+                        data = (object)null,
+                        success = false
+                    });
+
+                case 2:
+                    return Conflict(new
+                    {
+                        status = "Failed",
+                        statusCode = 409,
+                        message = result.Message,
+                        data = (object)null,
+                        success = false
+                    });
+
+                case 4:
+                    return BadRequest(new
+                    {
+                        status = "Failed",
+                        statusCode = 400,
+                        message = result.Message,
+                        data = (object)null,
+                        success = false
+                    });
+
+                default:
+                    return StatusCode(500, new
+                    {
+                        status = "Failed",
+                        statusCode = 500,
+                        message = result.Message,
+                        data = (object)null,
+                        success = false
+                    });
+            }
+        }
         #endregion
 
         #region Cities

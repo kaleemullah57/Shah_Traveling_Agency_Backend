@@ -33,4 +33,17 @@
         public DateTime CreFatedOn { get; set; }
         public bool? IsActive { get; set; }
     }
+
+
+
+
+
+    // Update Provinces
+    public class UpdateProvinceModel
+    {
+        public int ProvinceId { get; set; }
+        public string ProvinceName { get; set; }
+        public int CountryId { get; set; }
+        public bool IsActive { get; set; } = true;
+    }
 }
