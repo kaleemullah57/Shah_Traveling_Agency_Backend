@@ -35,6 +35,7 @@
         public int ProvinceId { get; set; }
         public string ProvinceName { get; set; } = string.Empty;
 
+        public bool IsActive { get; set; }
         public DateTime CreatedOn { get; set; }
         public int CreatedById { get; set; }
         public string UserName { get; set; } = string.Empty;

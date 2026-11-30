@@ -1,4 +1,6 @@
-﻿namespace Shah_Traveling_Agency_API.Areas.PublicArea.Models
+﻿using System.Text.Json.Serialization;
+using System.Text.Json.Serialization;
+namespace Shah_Traveling_Agency_API.Areas.PublicArea.Models
 {
     public class CustomerBookingVM
     {
@@ -28,7 +30,7 @@
         public string? PNRNo { get; set; }
 
 
-        public List<CustomerBookingPassengerModel>       PassengerBookingDetails    { get; set; } = new();
+        public List<CustomerBookingPassengerModel> PassengerBookingDetails { get; set; } = new();
     }
 
 
@@ -126,59 +128,104 @@
 
 
         public List<CustomerBookingStopModel> Stops { get; set; } = new();
-    }
+
+        [JsonPropertyName("ReturnAiroplanDetailJson")]
+        public CustomerBookingReturnFlightModel? ReturnFlightDetail { get; set; }
+
+        [JsonPropertyName("ReturnStopsJSON")]
+        public List<CustomerBookingReturnStopModel> ReturnStops { get; set; } = new();
+
+        public class CustomerBookingSearchRequest
+        {
+            public string? Search { get; set; }
+
+            public int PageNumber { get; set; } = 1;
+
+            public int PageSize { get; set; } = 20;
+        }
 
 
-    public class CustomerBookingSearchRequest
-    {
-        public string? Search { get; set; }
 
-        public int PageNumber { get; set; } = 1;
+        public class CustomerBookingDbModel
+        {
+            public long BookingId { get; set; }
 
-        public int PageSize { get; set; } = 20;
-    }
+            public string? BookingReference { get; set; }
 
+            public int CustomerId { get; set; }
 
+            public string? CreatedBy { get; set; }
 
-    public class CustomerBookingDbModel
-    {
-        public long BookingId { get; set; }
+            public DateTime CreatedDate { get; set; }
 
-        public string? BookingReference { get; set; }
+            public int PurchaseInvoiceItemId { get; set; }
 
-        public int CustomerId { get; set; }
+            public int BookedTickets { get; set; }
 
-        public string? CreatedBy { get; set; }
+            public int BookingStatusId { get; set; }
 
-        public DateTime CreatedDate { get; set; }
+            public string? BookingStatus { get; set; }
+            public string? PNRNo { get; set; }
 
-        public int PurchaseInvoiceItemId { get; set; }
-
-        public int BookedTickets { get; set; }
-
-        public int BookingStatusId { get; set; }
-
-        public string? BookingStatus { get; set; }
-        public string? PNRNo { get; set; }
-
-        public string? PassengerBookingDetails { get; set; }
-    }
+            public string? PassengerBookingDetails { get; set; }
+        }
 
 
-    public class CustomerBookingStopModel
-    {
-        public long PurchaseInvoiceItemStopId { get; set; }
+        public class CustomerBookingStopModel
+        {
+            public long PurchaseInvoiceItemStopId { get; set; }
 
-        public int PurchaseInvoiceItemId { get; set; }
+            public int PurchaseInvoiceItemId { get; set; }
 
-        public int StopNumber { get; set; }
+            public int StopNumber { get; set; }
 
-        public int AirportId { get; set; }
+            public int AirportId { get; set; }
 
-        public string? StopAirport { get; set; }
+            public string? StopAirport { get; set; }
 
-        public DateTime? ArrivalDateTime { get; set; }
+            public DateTime? ArrivalDateTime { get; set; }
 
-        public DateTime? DepartureDateTime { get; set; }
+            public DateTime? DepartureDateTime { get; set; }
+        }
+
+        public class CustomerBookingReturnFlightModel
+        {
+            public int? ReturnAirlineId { get; set; }
+
+            public string? ReturnAirline { get; set; }
+
+            public int? ReturnFromAirportId { get; set; }
+
+            public string? ReturnFromAirport { get; set; }
+
+            public int? ReturnToAirportId { get; set; }
+
+            public string? ReturnToAirport { get; set; }
+
+            public DateTime? ReturnDepartureDateTime { get; set; }
+
+            public DateTime? ReturnArrivalDateTime { get; set; }
+
+            public int? ReturnFlightRouteTypeId { get; set; }
+
+            public string? ReturnFlightRoute { get; set; }
+        }
+
+        public class CustomerBookingReturnStopModel
+        {
+            public int? StopNumber { get; set; }
+
+            public int? PurchaseInvoiceItemId { get; set; }
+
+            public int? AirportId { get; set; }
+
+            public string? AirportName { get; set; }
+
+            public DateTime? ArrivalDateTime { get; set; }
+
+            public DateTime? DepartureDateTime { get; set; }
+
+            public DateTime? CreatedDate { get; set; }
+        }
     }
 }

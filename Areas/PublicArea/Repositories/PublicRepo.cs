@@ -7,6 +7,7 @@ using Shah_Traveling_Agency_API.Areas.SuperAdmin.Models;
 using System.Data;
 using System.Data.Common;
 using System.Text.Json;
+using static Shah_Traveling_Agency_API.Areas.PublicArea.Models.CustomerBookingPassengerModel;
 
 namespace Shah_Traveling_Agency_API.Areas.PublicArea.Repositories
 {
@@ -350,79 +351,70 @@ namespace Shah_Traveling_Agency_API.Areas.PublicArea.Repositories
 
         #region Customer Bookings
 
-        public async Task<List<CustomerBookingModel>> GetCustomerBookingsAsync(CustomerBookingSearchRequest request, int userId)
+
+
+
+        public async Task<List<CustomerBookingModel>> GetCustomerBookingsAsync(
+            CustomerBookingSearchRequest request, int userId)
         {
             using var connection = _dapperContext.CreateConnection();
 
             var parameters = new DynamicParameters();
 
             parameters.Add("@Search", request.Search, DbType.String);
-
             parameters.Add("@PageNumber", request.PageNumber, DbType.Int32);
-
             parameters.Add("@PageSize", request.PageSize, DbType.Int32);
-
             parameters.Add("@UserID", userId, DbType.Int32);
 
-            parameters.Add("@Message", dbType: DbType.String, direction: ParameterDirection.Output, size: -1);
-
+            parameters.Add(
+                "@Message",
+                dbType: DbType.String,
+                direction: ParameterDirection.Output,
+                size: -1);
 
             var result = await connection.QueryAsync<CustomerBookingDbModel>(
-                    "[Booking].[Sp_Get_CustomerBooking]",
-                    parameters,
-                    commandType: CommandType.StoredProcedure);
-
-
-            var bookings = result.ToList();
+                "[Booking].[Sp_Get_CustomerBooking]",
+                parameters,
+                commandType: CommandType.StoredProcedure);
 
             var response = new List<CustomerBookingModel>();
 
+            var jsonOptions = new JsonSerializerOptions
+            {
+                PropertyNameCaseInsensitive = true
+            };
 
-            foreach (var item in bookings)
+            foreach (var item in result)
             {
                 var booking = new CustomerBookingModel
                 {
                     BookingId = item.BookingId,
-
                     BookingReference = item.BookingReference,
-
                     CustomerId = item.CustomerId,
-
                     CreatedBy = item.CreatedBy,
-
                     CreatedDate = item.CreatedDate,
-
                     PurchaseInvoiceItemId = item.PurchaseInvoiceItemId,
-
                     BookedTickets = item.BookedTickets,
-
                     BookingStatusId = item.BookingStatusId,
-
                     BookingStatus = item.BookingStatus,
-
-                    PNRNo = item.PNRNo,
-
-                    PassengerBookingDetails = new List<CustomerBookingPassengerModel>()
+                    PNRNo = item.PNRNo
                 };
 
-
-                if (!string.IsNullOrWhiteSpace(
-                    item.PassengerBookingDetails))
+                if (!string.IsNullOrWhiteSpace(item.PassengerBookingDetails))
                 {
                     booking.PassengerBookingDetails =
-                        JsonSerializer.Deserialize<
-                            List<CustomerBookingPassengerModel>>(
-                                item.PassengerBookingDetails)
+                        JsonSerializer.Deserialize<List<CustomerBookingPassengerModel>>(
+                            item.PassengerBookingDetails,
+                            jsonOptions)
                         ?? new List<CustomerBookingPassengerModel>();
                 }
-
 
                 response.Add(booking);
             }
 
-
             return response;
         }
+
         #endregion
 
         #region Cancel Passenger Ticket Booking

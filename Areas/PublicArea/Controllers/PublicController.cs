@@ -8,6 +8,7 @@ using Shah_Traveling_Agency_API.Areas.BranchAdmin.Repositories;
 using Shah_Traveling_Agency_API.Areas.PublicArea.Models;
 using Shah_Traveling_Agency_API.Areas.PublicArea.Repositories;
 using Shah_Traveling_Agency_API.Areas.TicketHubArea.Models;
+using static Shah_Traveling_Agency_API.Areas.PublicArea.Models.CustomerBookingPassengerModel;
 
 namespace Shah_Traveling_Agency_API.Areas.PublicArea.Controllers
 {

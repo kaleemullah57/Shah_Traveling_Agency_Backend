@@ -1140,6 +1140,48 @@ namespace Shah_Traveling_Agency_API.Areas.BranchAdmin.Repositories
                             new List<PendingHoldBookingStopVM>();
                     }
                 }
+
+                // Deserialize Return Flight Details
+                if (!string.IsNullOrWhiteSpace(item.ReturnAiroplanDetailJson))
+                {
+                    try
+                    {
+                        item.ReturnFlight =
+                            JsonSerializer.Deserialize<PendingHoldBookingReturnFlightVM>(
+                                item.ReturnAiroplanDetailJson,
+                                new JsonSerializerOptions
+                                {
+                                    PropertyNameCaseInsensitive = true
+                                }
+                            );
+                    }
+                    catch
+                    {
+                        item.ReturnFlight = null;
+                    }
+                }
+
+
+                // Deserialize Return Stops
+                if (!string.IsNullOrWhiteSpace(item.ReturnStopsJSON))
+                {
+                    try
+                    {
+                        item.ReturnStopList =
+                            JsonSerializer.Deserialize<List<PendingHoldBookingReturnStopVM>>(
+                                item.ReturnStopsJSON,
+                                new JsonSerializerOptions
+                                {
+                                    PropertyNameCaseInsensitive = true
+                                }
+                            ) ?? new List<PendingHoldBookingReturnStopVM>();
+                    }
+                    catch
+                    {
+                        item.ReturnStopList =
+                            new List<PendingHoldBookingReturnStopVM>();
+                    }
+                }
             }
 
             return (
