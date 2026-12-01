@@ -71,6 +71,10 @@
         // Return flight stops
         public string? ReturnStopsJSON { get; set; }
         public List<SharedTicketReturnStopModel> ReturnStops { get; set; } = new();
+
+        public string? PassengerTicketPrices { get; set; }
+
+        public List<PassengerTicketPriceModel> PassengerTicketPricesList { get; set; } = new();
     }
 
     public class SharedTicketStopModel
@@ -117,6 +121,19 @@
         public DateTime? DepartureDateTime { get; set; }
 
         public DateTime? CreatedDate { get; set; }
+    }
+
+
+
+    public class PassengerTicketPriceModel
+    {
+        public int? SharedTicketPassengerPriceId { get; set; }
+
+        public int? PassengerTypeId { get; set; }
+
+        public string? PassengerTypeName { get; set; }
+
+        public decimal? Price { get; set; }
     }
 
 }

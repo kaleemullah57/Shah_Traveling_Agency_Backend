@@ -134,6 +134,13 @@ namespace Shah_Traveling_Agency_API.Areas.PublicArea.Repositories
                     jsonOptions
                 ) ?? new List<SharedTicketStopModel>();
 
+                // Deserialize passenger ticket prices
+                var passengerTicketPrices =
+                    DeserializeJson<List<PassengerTicketPriceModel>>(
+                        x.PassengerTicketPrices,
+                        jsonOptions
+                    ) ?? new List<PassengerTicketPriceModel>();
+
                 // Deserialize return flight details
                 var returnFlight =
                     DeserializeJson<SharedTicketReturnFlightModel>(
@@ -202,7 +209,10 @@ namespace Shah_Traveling_Agency_API.Areas.PublicArea.Repositories
                     // Parsed objects and lists
                     Stops = stops,
                     ReturnFlightDetails = returnFlight,
-                    ReturnStops = returnStops
+                    ReturnStops = returnStops,
+
+                    PassengerTicketPrices = x.PassengerTicketPrices,
+                    PassengerTicketPricesList = passengerTicketPrices,
                 };
             }).ToList();
 
