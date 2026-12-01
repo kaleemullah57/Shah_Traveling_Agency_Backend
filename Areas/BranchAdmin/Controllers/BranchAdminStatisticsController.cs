@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.SignalR;
 using Shah_Traveling_Agency_API.Areas.Authentications.Controllers;
@@ -12,6 +13,7 @@ namespace Shah_Traveling_Agency_API.Areas.BranchAdmin.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize]
     public class BranchAdminStatisticsController : BaseController
     {
         private readonly JwtService _jwtService;
