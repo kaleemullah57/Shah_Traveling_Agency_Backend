@@ -35,4 +35,27 @@
 
         public int StatusCode { get; set; }
     }
+
+
+
+
+
+    // Monthly Payment Report
+    public class BranchPaymentStatisticsModel
+    {
+        public decimal TotalBookingAmount { get; set; }
+        public decimal TotalPaid { get; set; }
+        public decimal PendingAmount { get; set; }
+    }
+
+    public class MonthlyPaymentStatisticsModel
+    {
+        public int Year { get; set; }
+        public int MonthNumber { get; set; }
+        public string MonthName { get; set; }
+
+        public decimal TotalBookingAmount { get; set; }
+        public decimal TotalPaid { get; set; }
+        public decimal PendingAmount { get; set; }
+    }
 }

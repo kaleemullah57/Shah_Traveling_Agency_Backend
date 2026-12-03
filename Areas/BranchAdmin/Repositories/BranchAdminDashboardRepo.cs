@@ -59,7 +59,46 @@ namespace Shah_Traveling_Agency_API.Areas.BranchAdmin.Repositories
 
             return result;
         }
-    }
+        #endregion
 
-    #endregion
+
+
+        #region Payment Statistics/ Total and Monthly
+
+        public async Task<(int StatusCode, string Message, BranchPaymentStatisticsModel OverallStatistics, List<MonthlyPaymentStatisticsModel> MonthlyStatistics)> GetBranchPaymentStatistics(int branchId, int userId)
+        {
+            using var connection = _dapperContext.CreateConnection();
+
+            var parameters = new DynamicParameters();
+
+            parameters.Add("@BranchId", branchId);
+            parameters.Add("@UserID", userId);
+
+            parameters.Add("@Message", dbType: DbType.String, direction: ParameterDirection.Output, size: -1);
+
+            parameters.Add("@ReturnValue", dbType: DbType.Int32, direction: ParameterDirection.ReturnValue);
+
+            using var multi = await connection.QueryMultipleAsync(
+                "[Data].[Sp_GetBranch_PaymentStatistics]",
+                parameters,
+                commandType: CommandType.StoredProcedure
+            );
+
+            var overallStatistics = await multi.ReadSingleAsync<BranchPaymentStatisticsModel>();
+
+            var monthlyStatistics = (await multi.ReadAsync<MonthlyPaymentStatisticsModel>()).ToList();
+
+            var statusCode = parameters.Get<int>("@ReturnValue");
+            var message = parameters.Get<string>("@Message");
+
+            return (
+                statusCode,
+                message,
+                overallStatistics,
+                monthlyStatistics
+            );
+        }
+        #endregion
+
+    }
 }

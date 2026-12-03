@@ -61,5 +61,42 @@ namespace Shah_Traveling_Agency_API.Areas.BranchAdmin.Controllers
             }
         }
         #endregion
+
+        #region Payment Statistics/ Total and Monthly
+
+
+        [HttpGet("GetBranchPaymentStatistics")]
+        public async Task<IActionResult> GetBranchPaymentStatistics()
+        {
+            try
+            {
+                var result = await _branchAdminDashboardRepo.GetBranchPaymentStatistics(BranchId, UserId);
+
+                return Ok(new
+                {
+                    status = result.StatusCode == 1,
+                    statusCode = result.StatusCode,
+                    message = result.Message,
+                    data = new
+                    {
+                        overallStatistics = result.OverallStatistics,
+                        monthlyStatistics = result.MonthlyStatistics
+                    },
+                    success = result.StatusCode == 1
+                });
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new
+                {
+                    status = false,
+                    statusCode = 500,
+                    message = ex.Message,
+                    data = (object)null,
+                    success = false
+                });
+            }
+        }
+        #endregion
     }
 }
